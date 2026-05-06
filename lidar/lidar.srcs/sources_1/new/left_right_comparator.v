@@ -78,6 +78,10 @@ module left_right_comparator #(
     wire is_right_big = (c_direction_degree == `TURN_RIGHT_BIG);
     wire is_left_big = (c_direction_degree == `TURN_LEFT_BIG);
 
+
+
+
+
     // ===== 방향 판단 =====
     always @(*) begin
         n_direction_degree = c_direction_degree;

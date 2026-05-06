@@ -18,10 +18,12 @@ module dcmotor_controller #(
     // 125MHz 클럭 기준
 
     localparam pwm_period = 5000;  // Hz  
-    localparam forward_back_ms = 80;  // %     
-    localparam turn_ms = 60;  // %     
+    localparam forward_ms = 70;  // %     
+    localparam back_ms = 80;
+    localparam turn_ms = 75;  // %     
     localparam pwm_period_cnt = CLK_FREQ / pwm_period;
-    localparam forward_back_cnt = (pwm_period_cnt * forward_back_ms) / 100;
+    localparam forward_cnt = (pwm_period_cnt * forward_ms) / 100;
+    localparam back_cnt = (pwm_period_cnt * back_ms) / 100;
     localparam turn_cnt = (pwm_period_cnt * turn_ms) / 100;
 
     reg [$clog2(
@@ -51,11 +53,11 @@ CLK_FREQ
                 dir_set = 2'b00;
             end
             `RC_FORWARD: begin  // 직진
-                period_set = turn_cnt;
+                period_set = forward_cnt;
                 dir_set = 2'b01;
             end
             `RC_BACKWARD: begin  // 후진
-                period_set = forward_back_cnt;
+                period_set = back_cnt;
                 dir_set = 2'b10;
             end
             `RC_LEFT: begin  // 좌회전 (제자리)
